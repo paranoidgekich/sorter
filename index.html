@@ -74,7 +74,7 @@ h1{font:400 34px/1.1 var(--d);letter-spacing:.01em;margin:0 0 10px;text-wrap:bal
 </head>
 <body>
 <div id="app">
-  <canvas id="c" aria-label="Игровое поле: лента с коробками и два ящика"></canvas>
+  <canvas id="c" aria-label="Игровое поле с лентой, коробками и двумя ящиками"></canvas>
   <div class="hud">
     <div><div class="score" id="sc">0</div><div class="best" id="bs">Рекорд 0</div></div>
     <div class="mx" id="mx"></div>
@@ -220,13 +220,13 @@ function spawn(){
   let k='box';
   if(!tut){
     if(score>=8&&r<0.15&&!(prev&&prev.k==='bomb')){k='bomb';intro('bomb','Бомбу не трогай!');}
-    else if(score>=5&&r<0.19){k='star';intro('star','Звезда: в любой ящик');}
+    else if(score>=5&&r<0.19){k='star';intro('star','Звезду можно в любой ящик');}
   }
   const it=mk(k,Math.random()<.5?0:1,G.top-G.s*0.7);
   if(k==='box'&&!tut){
     const q=Math.random();
-    if(score>=60&&q<0.14&&!(prev&&prev.heavy)){it.hp=2;it.heavy=true;intro('heavy','Тяжёлый: тапни дважды');}
-    else if(score>=100&&q>=0.14&&q<0.26&&!(prev&&prev.chm)){it.chm=true;it.cham=G.top+(G.end-G.top)*(0.28+Math.random()*0.2);intro('cham','Хамелеон: он сменится!');}
+    if(score>=60&&q<0.14&&!(prev&&prev.heavy)){it.hp=2;it.heavy=true;intro('heavy','Тяжёлый! Тапни дважды');}
+    else if(score>=100&&q>=0.14&&q<0.26&&!(prev&&prev.chm)){it.chm=true;it.cham=G.top+(G.end-G.top)*(0.28+Math.random()*0.2);intro('cham','Хамелеон! Он сменится');}
   }
   items.push(it);
 }
@@ -485,7 +485,7 @@ const spk=on=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#
 function updHud(){
   $('sc').textContent=score;$('bs').textContent='Рекорд '+best;
   $('hp').innerHTML=[0,1,2].map(i=>heart(i<lives)).join('');
-  $('hp').setAttribute('aria-label','Жизни: '+Math.max(0,lives));
+  $('hp').setAttribute('aria-label','Жизней осталось '+Math.max(0,lives));
   const m=mult()*(fever?2:1);$('mx').textContent=st==='play'&&m>1?'x'+m:'';$('mx').classList.toggle('hot',fever&&st==='play');
 }
 function setMute(m){muted=m;const b=$('mu');b.innerHTML=spk(!m);b.setAttribute('aria-label',m?'Включить звук':'Выключить звук');try{localStorage.setItem('sorter-mute',m?'1':'0')}catch(e){}}
@@ -511,7 +511,7 @@ const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><pat
 function renderThemes(){
   $('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>open(k)
     ?`<button class="th" data-k="${k}" aria-pressed="${k===theme}"><span class="sw"><i style="background:${t.crate[0][0]}"></i><i style="background:${t.crate[1][0]}"></i></span>${t.name}</button>`
-    :`<button class="th lock" data-k="${k}" aria-disabled="true" aria-label="${t.name}: откроется после ${t.need} ${pts(t.need)}"><span class="need">${LOCK}${t.need}</span>${t.name}</button>`).join('');
+    :`<button class="th lock" data-k="${k}" aria-disabled="true" aria-label="${t.name} откроется после ${t.need} ${pts(t.need)}"><span class="need">${LOCK}${t.need}</span>${t.name}</button>`).join('');
   $('hint').textContent=TH().hint;
 }
 function setTheme(k){
