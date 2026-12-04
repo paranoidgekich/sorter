@@ -138,6 +138,12 @@ const slotX=i=>W*(i?0.78:0.22);
 const mult=()=>Math.min(5,1+Math.floor(combo/8));
 const mk=(k,c,y)=>({k,c,y,v:Math.floor(Math.random()*TH().v[c].length),x:W/2,st:'ride',wob:Math.random()*6,t:0});
 const tx=(s,x,y,c,size,life=0.9)=>({s,x,y,c,size,life,max:life});
+/* centre banners stack under each other instead of overlapping */
+function say(s,c,size,life){
+  let y=G.top+70;
+  for(const t of texts)if(t.b&&t.life>0)y=Math.max(y,t.y+(t.size+size)*.62+6);
+  const o=tx(s,W/2,y,c,size,life);o.b=1;texts.push(o);
+}
 
 /* ---------- layout ---------- */
 function layout(){
@@ -195,7 +201,7 @@ function start(){
   fever=false;seen={};tut=!tutDone();tutLeft=5;
   items=[];parts=[];texts=[];inCrate=[[],[]];speed=H*0.19;
   st='play';$('menu').hidden=true;$('over').hidden=true;
-  texts.push(tx(tut?'Смотри на руку':'Поехали!',W/2,G.top+90,'#fff',34,1.2));
+  say(tut?'Смотри на руку':'Поехали!','#fff',34,1.2);
   play('start',.7);updHud();
 }
 function gameOver(){
@@ -227,7 +233,7 @@ function spawn(){
   }
   items.push(it);
 }
-function intro(k,s){if(seen[k])return;seen[k]=1;texts.push(tx(s,W/2,G.top+60,'#fff',20,2.4));}
+function intro(k,s){if(seen[k])return;seen[k]=1;say(s,'#fff',20,2.4);}
 function active(){
   let a=null;
   for(const it of items)if(it.st==='ride'&&it.y>G.top-G.s*0.2&&(!a||it.y>a.y))a=it;
@@ -248,8 +254,8 @@ function land(it){
   const box=inCrate[it.bin];box.push({k:it.k,c:it.c,v:it.v});if(box.length>7)box.shift();
   if(!it.ok){fail('Не туда!',it.tx,it.ty-G.binH*0.6);return;}
   combo++;sorted++;maxCombo=Math.max(maxCombo,combo);
-  if(tut&&--tutLeft<=0){tut=false;try{localStorage.setItem('sorter-tut','1')}catch(e){}texts.push(tx('Отлично! Дальше сам',W/2,G.top+110,GOLD,28,1.6));}
-  if(!fever&&!tut&&combo>=15){fever=true;texts.push(tx('ЖАРА! Очки x2',W/2,G.top+95,'#ff8a1f',36,1.8));play('bell',.6,.9);play('glass',.6);buzz([20,30,20]);burst(W/2,G.top+20,['#ff6a00',GOLD,'#ff4d4d','#fff'],40,420);}
+  if(tut&&--tutLeft<=0){tut=false;try{localStorage.setItem('sorter-tut','1')}catch(e){}say('Отлично! Дальше сам',GOLD,28,1.6);}
+  if(!fever&&!tut&&combo>=15){fever=true;say('ЖАРА! Очки x2','#ff8a1f',36,1.8);play('bell',.6,.9);play('glass',.6);buzz([20,30,20]);burst(W/2,G.top+20,['#ff6a00',GOLD,'#ff4d4d','#fff'],40,420);}
   if(fever||it.heavy)shake=Math.max(shake,it.heavy?6:2.5);
   const p=(it.k==='star'?5:1)*(it.heavy?2:1)*mult()*(fever?2:1);
   addScore(p,it.tx,it.ty-G.binH*0.5,it.k==='star'?GOLD:'#fff');
@@ -257,10 +263,10 @@ function land(it){
   play('wood',.9,Math.pow(2,Math.min(combo,16)/24));
   if(it.k==='star')play('glass',.8);
   buzz(10);
-  if(combo%8===0){const w=['Отлично','Здорово','Мастер','Нереально','Легенда'];texts.push(tx(w[Math.min(4,combo/8-1)]+'! x'+mult(),W/2,G.top+70,GOLD,32,1.1));play('bell',.45,1.2);}
+  if(combo%8===0){const w=['Отлично','Здорово','Мастер','Нереально','Легенда'];say(w[Math.min(4,combo/8-1)]+'! x'+mult()*(fever?2:1),GOLD,32,1.1);play('bell',.45,1.2);}
   if(score>=30&&++since>=swapN&&swapWarn<=0){
     since=0;swapN=9+Math.floor(Math.random()*9);swapWarn=1.2;
-    texts.push(tx('Ящики меняются!',W/2,G.top+125,'#fff',26,1.3));
+    say('Ящики меняются!','#fff',26,1.3);
   }
 }
 function addScore(p,x,y,c){score+=p;texts.push(tx('+'+p,x,y,c,26,.8));updHud();}
@@ -268,7 +274,7 @@ function fail(msg,x,y){
   combo=0;shake=14;flash=.3;
   texts.push(tx(msg,x,y,'#ff4d4d',30,1));
   play('thud');buzz([60,40,90]);
-  if(fever){fever=false;texts.push(tx('Жара погасла',W/2,G.top+125,'#fff',24,1.2));}
+  if(fever){fever=false;say('Жара погасла','#fff',24,1.2);}
   if(tut){updHud();return;}
   lives--;updHud();
   if(lives<=0&&st==='play'){st='dying';dieT=.9;}
