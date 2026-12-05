@@ -63,19 +63,24 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .ink .dots i{width:15px;height:15px;border-radius:50%;margin-left:-5px;mix-blend-mode:multiply;display:block}
 .ink .dots i:first-child{margin-left:0}
 .gap{font-weight:700;margin:-4px 0 14px}
-.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
-.sk{border:2.5px solid var(--pb);border-radius:8px;background:var(--paper);color:var(--pb);font:700 11px 'Exo 2',system-ui,sans-serif;cursor:pointer;display:grid;justify-items:center;gap:3px;padding:5px 2px;min-height:44px}
-.sk img{width:58px;height:44px;display:block;border-radius:4px}
+.skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.sk{border:2.5px solid var(--pb);border-radius:8px;background:var(--paper);color:var(--pb);font:700 14px 'Exo 2',system-ui,sans-serif;cursor:pointer;display:grid;justify-items:center;gap:3px;padding:5px 2px;min-height:44px}
+.sk img{width:96px;height:72px;display:block;border-radius:5px}
 .sk[aria-pressed=true]{box-shadow:3px 3px 0 var(--pa);border-width:3.5px}
 .sk.lock{border-style:dashed;cursor:default}
+.sk.lock .stt{font:400 14px var(--d)}
+.stt svg{width:13px;height:13px}
 .sk.lock img{opacity:.35;filter:grayscale(1)}
 .sk.no{animation:no .32s}
 .stt{display:inline-flex;gap:3px;align-items:center}
 .stt svg{width:12px;height:12px}
-#sth{font-size:13px;margin:0 0 14px}
+#sth{font-size:14px;margin:0 0 16px}
 .unl{background:var(--pb);color:var(--paper);border-radius:6px;padding:8px 10px;font-weight:700}
 #again{min-height:66px;font-size:23px}
 @media (max-width:600px){#over{place-items:end center;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}}
+.alts{display:flex;gap:8px;margin-top:10px}.alts .alt{margin-top:0;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;border:2.5px solid var(--pb);border-radius:8px;text-decoration:none;background:var(--paper);box-shadow:3px 3px 0 var(--pb)}
+.alts .alt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pb)}
+#skIc{width:32px;height:24px;border-radius:3px;border:2px solid var(--pb)}
 .alt{margin-top:10px;width:100%;min-height:44px;border:0;background:none;color:var(--pb);font:700 16px 'Exo 2',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .ov[hidden]{display:none}
 .first{background:none;padding:0;place-items:stretch}
@@ -116,7 +121,7 @@ h1{font:400 29px/1.15 var(--d);margin:0 0 14px;text-wrap:balance}
       <div class="themes" id="themes" aria-label="Тема"></div>
       <p id="hint">Коробки едут по ленте. Отправь каждую в ящик того же цвета.</p>
       <button class="go" id="start">Играть</button>
-      <button class="alt" id="toSet">Настройки</button>
+      <div class="alts"><button class="alt" id="toSkin"><img id="skIc" alt="">Ленты</button><button class="alt" id="toSet">Настройки</button></div>
     </div>
   </div>
   <div class="ov" id="over" hidden>
@@ -138,10 +143,15 @@ h1{font:400 29px/1.15 var(--d);margin:0 0 14px;text-wrap:balance}
       <button class="opt" id="optS" role="switch" aria-checked="true">Звуки<span class="tg" aria-hidden="true"></span></button>
       <div class="lbl" id="inkl">Краски</div>
       <div class="inks" id="inks" role="group" aria-labelledby="inkl"></div>
-      <div class="lbl" id="skl">Лента</div>
-      <div class="skins" id="skins" role="group" aria-labelledby="skl"></div>
-      <p id="sth"></p>
       <button class="go" id="setOk">Готово</button>
+    </div>
+  </div>
+  <div class="ov" id="skn" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="sknT">
+      <h1 class="dp" id="sknT" data-t="Ленты">Ленты</h1>
+      <div class="skins" id="skins" role="group" aria-labelledby="sknT"></div>
+      <p id="sth"></p>
+      <button class="go" id="sknOk">Готово</button>
     </div>
   </div>
 </div>
@@ -271,7 +281,7 @@ function gameOver(){
   const freshS=Object.values(SKINS).filter(t=>t.need>stars-shiftStars&&t.need<=stars);
   const msg=[];
   if(fresh.length)msg.push(`Открыта тема «${fresh.map(t=>t.name).join('», «')}»! Выбери её в меню.`);
-  if(freshS.length)msg.push(`Открыта лента «${freshS.map(t=>t.name).join('», «')}»! Выбери её в настройках.`);
+  if(freshS.length)msg.push(`Открыта лента «${freshS.map(t=>t.name).join('», «')}»! Она в меню, кнопка «Ленты».`);
   $('unl').hidden=!msg.length;$('unl').textContent=msg.join(' ');
   $('over').hidden=false;overAt=performance.now();updHud();renderThemes();play('over',.8);
   if(rec){confetti();play('bell',.6);}
@@ -1200,7 +1210,7 @@ const skinOpen=k=>stars>=SKINS[k].need;
 let SKI={};
 function skinIcon(k){
   if(SKI[k])return SKI[k];
-  const s=SKINS[k],o=offscreen(64,48,0,0,x=>{
+  const s=SKINS[k],o=offscreen(128,96,0,0,x=>{x.scale(2,2);
     x.fillStyle=PAPER;x.fillRect(0,0,64,48);
     s.floor(x,34);
     s.belt(x,22,20,-10,58);
@@ -1208,6 +1218,13 @@ function skinIcon(k){
     [[11,0],[53,1]].forEach(([p,t])=>{x.save();x.translate(p,47);s.front(x,20,16,CAT(t),CAT(1-t));x.restore();});
   });
   return SKI[k]=o.c.toDataURL();
+}
+function updSkinBtn(){$('skIc').src=skinIcon(skin);}
+function openSkins(){
+  if(!$('skn').hidden)return;
+  renderSkins();$('menu').hidden=true;$('skn').hidden=false;try{$('sknOk').focus({preventScroll:true})}catch(e){}
+}
+function closeSkins(){if($('skn').hidden)return;$('skn').hidden=true;$('menu').hidden=false;updSkinBtn();
 }
 function paint(){
   if(!G)return;
@@ -1401,6 +1418,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 addEventListener('keydown',e=>{
   if(e.repeat)return;
   if(!$('set').hidden){if(e.code==='Escape'){closeSet();e.preventDefault();}return;}
+  if(!$('skn').hidden){if(e.code==='Escape'){closeSkins();e.preventDefault();}return;}
   if(e.code==='Escape'&&st==='play'){openSet();e.preventDefault();return;}
   if(st==='play'){
     if(e.code==='ArrowLeft'||e.code==='KeyA'){act(0);e.preventDefault();}
@@ -1421,13 +1439,13 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><pat
 function renderSkins(){
   $('skins').innerHTML=Object.entries(SKINS).map(([k,t])=>skinOpen(k)
     ?`<button class="sk" data-k="${k}" aria-pressed="${k===skin}"><img src="${skinIcon(k)}" alt="">${t.name}</button>`
-    :`<button class="sk lock" data-k="${k}" aria-disabled="true" aria-label="${t.name} откроется после ${t.need} звёзд"><img src="${skinIcon(k)}" alt=""><span class="stt">${STAR}${t.need}</span></button>`).join('');
+    :`<button class="sk lock" data-k="${k}" aria-disabled="true" aria-label="${t.name} откроется после ${t.need} звёзд"><img src="${skinIcon(k)}" alt="">${t.name}<span class="stt">${STAR}${t.need}</span></button>`).join('');
   $('sth').innerHTML=`Ловишь звёзды на ленте, и за них открываются новые ленты. Всего поймано <span class="stt">${STAR}${stars}</span>`;
 }
 function setSkin(k){
   skin=SKINS[k]&&skinOpen(k)?k:'factory';
   try{localStorage.setItem('sorter-skin',skin)}catch(e){}
-  paint();renderSkins();
+  paint();renderSkins();updSkinBtn();
 }
 function renderInks(){
   $('inks').innerHTML=Object.entries(PALS).map(([k,p])=>`<button class="ink" data-k="${k}" aria-pressed="${k===inkK}"><span class="dots"><i style="background:${p.a}"></i><i style="background:${p.b}"></i><i style="background:${p.c}"></i></span>${p.name}</button>`).join('');
@@ -1439,7 +1457,7 @@ function applyInk(k){
 }
 function setInk(k){
   applyInk(k);try{localStorage.setItem('sorter-ink',inkK)}catch(e){}
-  paint();renderInks();renderThemes();renderSkins();updHud();
+  paint();renderInks();renderThemes();renderSkins();updSkinBtn();updHud();
 }
 function setTheme(k){
   theme=THEMES[k]&&open(k)?k:'parcel';
@@ -1460,6 +1478,9 @@ $('optM').addEventListener('click',()=>{setSound(!musicOn,sfxOn);audio();play('c
 $('optS').addEventListener('click',()=>{setSound(musicOn,!sfxOn);play('click');});
 $('setOk').addEventListener('click',()=>{closeSet();play('click');});
 $('set').addEventListener('click',e=>{if(e.target.id==='set')closeSet();});
+$('toSkin').addEventListener('click',()=>{audio();openSkins();play('click');});
+$('sknOk').addEventListener('click',()=>{closeSkins();play('click');});
+$('skn').addEventListener('click',e=>{if(e.target.id==='skn')closeSkins();});
 document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden&&st==='play')openSet();try{if(ac){if(document.hidden)ac.suspend();else ac.resume();}}catch(e){}});
 
 /* ---------- boot ---------- */
@@ -1472,7 +1493,7 @@ function boot(d){
   applyInk(ik);
   theme=THEMES[th]&&open(th)?th:'parcel';
   if(!SKINS[skin]||!skinOpen(skin))skin='factory';
-  layout();renderInks();renderThemes();renderSkins();updHud();
+  layout();renderInks();renderThemes();renderSkins();updSkinBtn();updHud();
   if(!tutDone()&&best===0){$('menu').hidden=true;$('first').hidden=false;}
   const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();if(Math.abs(r.width-W)>.5||Math.abs(r.height-H)>.5){layout();renderThemes();}});ro.observe(cv);
   requestAnimationFrame(t=>{last=t;loop(t);});
