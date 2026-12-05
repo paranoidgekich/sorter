@@ -148,7 +148,7 @@ let fever=false,tut=false,tutLeft=0,tutC=-1,seen={},musicBuf=null,musicSrc=null,
 const PALS={
   a:{name:'Яркая',a:'#ff48b0',b:'#2c5fc9',c:'#ffd23a',paper:'#f4efe3'},
   b:{name:'Тёплая',a:'#ff6c2f',b:'#00838a',c:'#ffb511',paper:'#f3ede0'},
-  c:{name:'Строгая',a:'#f15060',b:'#3d5588',c:'#82d8d5',paper:'#f5f0e6'}
+  c:{name:'Строгая',a:'#f15060',b:'#3d5588',c:'#f2c14e',paper:'#f5f0e6'}
 };
 let inkK='a',P=PALS.a,A=P.a,B=P.b,C=P.c,PAPER=P.paper;
 const CAT=c=>c?B:A;
@@ -160,7 +160,7 @@ const THEMES={
   office:{name:'Офис',need:100,labels:['ВАЖНОЕ','МАКУЛАТУРА'],
     hint:'Цветное и ценное (папки, паспорт, карты, портфель) в «Важное». Бумажки, нарисованные одними линиями, в «Макулатуру».',v:[['folder','briefcase','idcard','redbook','card'],['newspaper','rolled','curl','page','toilet']]},
   garden:{name:'Огород',need:300,labels:['ФРУКТЫ','ОВОЩИ'],
-    hint:'Фрукты в один ящик, овощи в другой. Смотри на надписи.',v:[['banana','strawberry','grapes','cherries','watermelon','tangerine'],['carrot','broccoli','eggplant','corn','cucumber','potato']]}
+    hint:'Фрукты в один ящик, овощи в другой. Смотри на надписи.',v:[['banana','strawberry','grapes','cherries','watermelon','pineapple'],['carrot','broccoli','eggplant','corn','cucumber','pepper']]}
 };
 const TH=()=>THEMES[theme];
 const open=k=>best>=THEMES[k].need;
@@ -233,7 +233,8 @@ function start(){
   if(st==='over'&&performance.now()-overAt<450)return;
   score=0;lives=3;combo=0;maxCombo=0;sorted=0;prog=0;next=null;since=0;swapN=22;swapWarn=0;slot=[0,1];
   fever=false;paused=false;seen={};tut=!tutDone();tutLeft=5;
-  items=[];parts=[];texts=[];inCrate=[[],[]];speed=H*0.19;
+  /* each crate starts with a few examples of what belongs in it */
+  items=[];parts=[];texts=[];inCrate=[0,1].map(c=>[0,1,2].map(i=>({k:'box',c,v:i%TH().v[c].length})));speed=H*0.19;
   st='play';$('menu').hidden=true;$('over').hidden=true;$('first').hidden=true;
   say(tut?'Смотри на руку':'Поехали!','n',30,1.2);
   play('start',.7);updHud();
@@ -656,14 +657,6 @@ watermelon:x=>{
   F(B,()=>{x.beginPath();[[-14,-4],[0,1],[14,-4],[-7,8],[7,8],[-21,-10],[21,-10],[0,-9]].forEach(([p,q])=>{x.moveTo(p+1.8,q);x.ellipse(p,q,1.8,3,0,0,7);});});
   x.restore();
 },
-tangerine:x=>{
-  const o=()=>ell(0,4,31,26,0);
-  F(C,o);F(A,o);D(B,o,(p,q)=>pos(Math.hypot((p+9)/31,(q+3)/26)-.45)*1.6);
-  K(()=>{x.beginPath();[[-14,10],[-4,16],[8,14],[16,4],[12,-6],[-18,0],[2,6],[-8,4],[20,14],[-2,-8]].forEach(([p,q])=>{x.moveTo(p+.9,q);x.arc(p,q,.9,0,7);});x.fill();});
-  KF(()=>ell(-11,-6,5,3,-.6));
-  S(B,3,()=>{x.beginPath();x.moveTo(0,-21);x.lineTo(1,-27);});
-  const lf=()=>ell(9,-26,9,4,-.4);F(C,lf);F(B,lf);
-},
 carrot:x=>{
   x.save();x.rotate(.55);
   const bl=()=>{x.beginPath();[[-6,-31,-.35],[0,-34,0],[6,-31,.35]].forEach(([p,q,r])=>{x.moveTo(p+3.6*Math.cos(r),q+3.6*Math.sin(r));x.ellipse(p,q,3.6,11,r,0,7);});};
@@ -707,11 +700,21 @@ cucumber:x=>{
   S(B,3,()=>{x.beginPath();x.moveTo(0,-34);x.lineTo(-1,-40);});
   x.restore();
 },
-potato:x=>{
-  const pt=()=>ell(0,2,32,23,.2);
-  F(C,pt);D(A,pt,()=>.75);D(B,pt,(p,q)=>pos((q-6)/16*1.3));
-  F(B,()=>{x.beginPath();[[-12,-6,.3],[8,-10,-.4],[15,7,.8],[-4,11,0],[-19,9,-.6]].forEach(([p,q,r])=>{x.moveTo(p+2.6*Math.cos(r),q+2.6*Math.sin(r));x.ellipse(p,q,2.6,1.5,r,0,7);});});
-  KF(()=>ell(-10,-10,5,2.6,-.3));
+pineapple:x=>{
+  const cr=()=>{x.beginPath();[[-9,-23,-.55,12],[0,-27,0,14],[9,-23,.55,12],[-4.5,-22,-.25,11],[4.5,-22,.25,11]].forEach(([p,q,r,l])=>{x.moveTo(p+3.4*Math.cos(r),q+3.4*Math.sin(r));x.ellipse(p,q,3.4,l,r,0,7);});};
+  KF(cr);F(C,cr);F(B,cr);
+  const bd=()=>ell(0,11,20,25);
+  KF(bd);F(C,bd);D(A,bd,(p,q)=>.5+pos(Math.hypot(p+6,q-2)/22-.3)*1.3,2.4);
+  K(()=>clip(bd,()=>{x.lineWidth=1.1;x.beginPath();for(let k=-60;k<70;k+=8){x.moveTo(k-30,-20);x.lineTo(k+30,40);x.moveTo(k+30,-20);x.lineTo(k-30,40);}x.stroke();}));
+  I(B,()=>clip(bd,()=>{x.beginPath();for(let m=0;m<18;m++)for(let n=0;n<18;n++){const u=-56+8*m,v=-36+8*n,px=(u+v)/2,py=(v-u)/2;if(py>-16&&py<38&&Math.abs(px)<22){x.moveTo(px+1.3,py);x.arc(px,py,1.3,0,7);}}x.fill();}));
+},
+pepper:x=>{
+  const bd=()=>{x.beginPath();x.moveTo(0,-15);x.bezierCurveTo(12,-22,29,-16,28,1);x.bezierCurveTo(28,19,19,33,9,32);x.quadraticCurveTo(4,36,0,31);x.quadraticCurveTo(-4,36,-9,32);x.bezierCurveTo(-19,33,-28,19,-28,1);x.bezierCurveTo(-29,-16,-12,-22,0,-15);x.closePath();};
+  F(C,bd);F(B,bd);D(B,bd,(p,q)=>pos(Math.hypot(p+8,q+4)/28-.45)*1.1);
+  K(()=>{x.lineWidth=1.8;x.lineCap='round';x.beginPath();x.moveTo(-9,-12);x.quadraticCurveTo(-13,9,-8,29);x.moveTo(9,-12);x.quadraticCurveTo(13,9,8,29);x.stroke();});
+  KF(()=>ell(-17,-1,3,8,.2));
+  const cap=()=>ell(0,-16,10,4.2);KF(()=>ell(0,-16,11.5,5.5));F(C,cap);F(B,cap);
+  S(B,5,()=>{x.beginPath();x.moveTo(0,-18);x.quadraticCurveTo(1,-27,8,-31);});
 },
 bomb:x=>{
   S(A,3,()=>{x.beginPath();x.moveTo(12,-12);x.quadraticCurveTo(22,-22,18,-32);});
