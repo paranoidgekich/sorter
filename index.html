@@ -159,8 +159,16 @@ const THEMES={
     hint:'Еда и напитки едут вперемешку. Смотри на надписи на ящиках.',v:[['burger','pizza','donut','fries','hotdog','apple'],['cupstraw','juicebox','milk','coffee','babybottle','bubbletea']]},
   office:{name:'Офис',need:100,labels:['ВАЖНОЕ','МАКУЛАТУРА'],
     hint:'Цветное и ценное (папки, паспорт, карты, портфель) в «Важное». Бумажки, нарисованные одними линиями, в «Макулатуру».',v:[['folder','briefcase','idcard','redbook','card'],['newspaper','rolled','curl','page','toilet']]},
-  garden:{name:'Огород',need:300,labels:['ФРУКТЫ','ОВОЩИ'],
-    hint:'Фрукты в один ящик, овощи в другой. Смотри на надписи.',v:[['banana','strawberry','grapes','cherries','watermelon','pineapple'],['carrot','broccoli','eggplant','corn','cucumber','pepper']]}
+  transport:{name:'Транспорт',need:150,labels:['НЕБО','ДОРОГА'],
+    hint:'Всё, что летает, в «Небо». Всё, что ездит на колёсах, в «Дорогу».',v:[['plane','heli','rocket','balloon','kite'],['car','bus','bike','truck','tractor']]},
+  garden:{name:'Огород',need:200,labels:['ФРУКТЫ','ОВОЩИ'],
+    hint:'Фрукты в один ящик, овощи в другой. Смотри на надписи.',v:[['banana','strawberry','grapes','cherries','watermelon','pineapple'],['carrot','broccoli','eggplant','corn','cucumber','pepper']]},
+  seasons:{name:'Лето и зима',need:250,labels:['ЛЕТО','ЗИМА'],
+    hint:'Мороженое, очки и пляж в «Лето». Варежки, лыжи и снег в «Зиму».',v:[['icecream','sunglasses','swimring','beachball'],['mitten','snowman','beanie','snowflake','skis']]},
+  laundry:{name:'Стирка',need:300,labels:['ЦВЕТНОЕ','БЕЛОЕ'],
+    hint:'Яркие вещи в «Цветное». Белые вещи, нарисованные одними линиями, в «Белое».',v:[['ctee','csock','sweater','shorts','dress'],['wtee','wsock','wshirt','briefs','towel']]},
+  pirates:{name:'Пираты',need:400,labels:['СОКРОВИЩА','ХЛАМ'],
+    hint:'Яркое и блестящее в «Сокровища». Хлам нарисован одними линиями, его в «Хлам».',v:[['coins','gem','crown','goblet','necklace'],['boot','fishbone','can','bottle','bucket']]}
 };
 const TH=()=>THEMES[theme];
 const open=k=>best>=THEMES[k].need;
@@ -420,6 +428,14 @@ function parcel(x,m,o){
   F(C,()=>{x.beginPath();x.rect(-7,-26,14,52);});
   K(()=>{x.fillRect(-8.6,-26,1.6,52);x.fillRect(7,-26,1.6,52);x.fillRect(-31,-12,62,1.6);});
 }
+function teeP(){const x=X;x.beginPath();x.moveTo(-12,-30);x.quadraticCurveTo(0,-21,12,-30);x.lineTo(30,-22);x.lineTo(38,-6);x.lineTo(25,0);x.lineTo(22,-5);x.lineTo(22,32);x.lineTo(-22,32);x.lineTo(-22,-5);x.lineTo(-25,0);x.lineTo(-38,-6);x.lineTo(-30,-22);x.closePath();}
+function sockP(){const x=X;x.beginPath();x.moveTo(-11,-34);x.lineTo(11,-34);x.lineTo(11,8);x.quadraticCurveTo(12,14,20,18);x.lineTo(31,24);x.quadraticCurveTo(39,30,33,37);x.quadraticCurveTo(27,42,16,36);x.lineTo(-2,26);x.quadraticCurveTo(-11,21,-11,10);x.closePath();}
+function shirtP(){const x=X;x.beginPath();x.moveTo(-10,-31);x.lineTo(-25,-26);x.lineTo(-36,18);x.lineTo(-28,21);x.lineTo(-21,-5);x.lineTo(-21,33);x.lineTo(21,33);x.lineTo(21,-5);x.lineTo(28,21);x.lineTo(36,18);x.lineTo(25,-26);x.lineTo(10,-31);x.closePath();}
+function sweatP(){const x=X;x.beginPath();x.moveTo(-9,-30);x.quadraticCurveTo(0,-26,9,-30);x.lineTo(25,-25);x.quadraticCurveTo(33,-20,35,-8);x.lineTo(37,24);x.lineTo(28,26);x.lineTo(23,-4);x.lineTo(23,34);x.lineTo(-23,34);x.lineTo(-23,-4);x.lineTo(-28,26);x.lineTo(-37,24);x.lineTo(-35,-8);x.quadraticCurveTo(-33,-20,-25,-25);x.closePath();}
+function briefsP(){const x=X;x.beginPath();x.moveTo(-31,-20);x.lineTo(31,-20);x.lineTo(29,-2);x.quadraticCurveTo(12,0,7,20);x.lineTo(-7,20);x.quadraticCurveTo(-12,0,-29,-2);x.closePath();}
+function shortsP(){const x=X;x.beginPath();x.moveTo(-27,-23);x.lineTo(27,-23);x.lineTo(32,30);x.lineTo(6,31);x.lineTo(0,2);x.lineTo(-6,31);x.lineTo(-32,30);x.closePath();}
+function dressP(){const x=X;x.beginPath();x.moveTo(-12,-34);x.lineTo(-8,-34);x.quadraticCurveTo(0,-26,8,-34);x.lineTo(12,-34);x.lineTo(15,-9);x.lineTo(33,34);x.quadraticCurveTo(0,40,-33,34);x.lineTo(-15,-9);x.closePath();}
+function wash(path){KF(path);D(B,path,(p,q)=>pos((p-4)/34)*.75,2.6);S(B,2.2,path);}
 const ART={
 box0:x=>parcel(x,A,B),
 box1:x=>parcel(x,B,A),
@@ -716,6 +732,252 @@ pepper:x=>{
   const cap=()=>ell(0,-16,10,4.2);KF(()=>ell(0,-16,11.5,5.5));F(C,cap);F(B,cap);
   S(B,5,()=>{x.beginPath();x.moveTo(0,-18);x.quadraticCurveTo(1,-27,8,-31);});
 },
+plane:x=>{
+  x.save();x.rotate(-.3);
+  F(A,()=>poly(-34,-2,-25,-6,-30,-22,-37,-22));
+  F(B,()=>poly(-4,-5,8,-5,-7,-27,-15,-27));
+  const body=()=>{x.beginPath();x.moveTo(-34,-1);x.quadraticCurveTo(-31,-7,-20,-7);x.lineTo(24,-7);x.quadraticCurveTo(37,-6,37,1);x.quadraticCurveTo(37,8,24,8);x.lineTo(-24,8);x.quadraticCurveTo(-34,8,-34,-1);x.closePath();};
+  KF(body);F(A,body);D(B,body,(p,q)=>pos((q-1)/7*1.3),2.4);
+  K(()=>{x.beginPath();for(let i=0;i<5;i++){x.moveTo(-12+i*7+1.9,-1);x.arc(-14+i*7,-1,1.9,0,7);}x.fill();});
+  const ck=()=>{x.beginPath();x.moveTo(26,-6);x.quadraticCurveTo(34,-5,35,0);x.lineTo(27,0);x.closePath();};K(()=>{ck();x.fill();});I(C,()=>{ck();x.fill();});
+  const wing=()=>poly(-6,3,9,3,-8,29,-17,29);
+  KF(()=>poly(-8,1,12,1,-6,32,-20,32));F(C,wing);F(A,wing);
+  x.restore();
+},
+heli:x=>{
+  S(B,3,()=>{x.beginPath();x.moveTo(-34,-25);x.lineTo(30,-25);x.moveTo(-2,-25);x.lineTo(-2,-14);});
+  F(A,()=>poly(8,-6,38,-11,38,-4,8,4));
+  S(B,2.4,()=>{x.beginPath();x.moveTo(36,-19);x.lineTo(36,-1);});
+  const bd=()=>ell(-4,0,21,15);
+  KF(()=>ell(-4,0,23,17));F(A,bd);D(B,bd,(p,q)=>pos((q-2)/12*1.3),2.4);
+  const w=()=>{x.beginPath();x.moveTo(-23,-1);x.quadraticCurveTo(-21,-13,-8,-13);x.lineTo(-8,-1);x.closePath();};K(()=>{w();x.fill();});I(C,()=>{w();x.fill();});
+  S(B,3,()=>{x.beginPath();x.moveTo(-24,25);x.lineTo(16,25);x.moveTo(-15,14);x.lineTo(-17,25);x.moveTo(6,14);x.lineTo(8,25);});
+},
+rocket:x=>{
+  x.save();x.rotate(.6);
+  F(C,()=>{x.beginPath();x.moveTo(-7,22);x.quadraticCurveTo(0,46,7,22);x.closePath();});
+  F(A,()=>{x.beginPath();x.moveTo(-4,22);x.quadraticCurveTo(0,37,4,22);x.closePath();});
+  F(A,()=>poly(-8,6,-19,25,-7,22));F(A,()=>poly(8,6,19,25,7,22));
+  const bd=()=>{x.beginPath();x.moveTo(0,-35);x.bezierCurveTo(13,-24,13,4,9,23);x.lineTo(-9,23);x.bezierCurveTo(-13,4,-13,-24,0,-35);x.closePath();};
+  KF(bd);D(B,bd,(p,q)=>pos((p-2)/9*1.2),2.4);
+  I(A,()=>clip(bd,()=>x.fillRect(-14,-37,28,15)));
+  S(B,2.2,bd);
+  KF(()=>circ(0,-4,6.5));S(B,2.4,()=>circ(0,-4,6.5));F(C,()=>circ(0,-4,4.4));
+  x.restore();
+},
+balloon:x=>{
+  const env=()=>{x.beginPath();x.moveTo(0,-37);x.bezierCurveTo(27,-37,31,-6,10,12);x.lineTo(-10,12);x.bezierCurveTo(-31,-6,-27,-37,0,-37);x.closePath();};
+  F(A,env);I(C,()=>clip(env,()=>{x.beginPath();x.ellipse(0,-12,9,27,0,0,7);x.fill();}));D(B,env,(p,q)=>pos((p-4)/20*1.3));
+  S(B,1.5,()=>{x.beginPath();x.moveTo(-9,12);x.lineTo(-6,24);x.moveTo(9,12);x.lineTo(6,24);});
+  const bk=()=>rr(-8,23,16,12,2);KF(()=>rr(-10,21,20,16,3));F(C,bk);D(B,bk,()=>.8,2.2,[-8,23,16,12]);
+},
+kite:x=>{
+  x.save();x.rotate(-.3);
+  S(B,1.6,()=>{x.beginPath();x.moveTo(4,22);x.bezierCurveTo(-8,28,12,32,-2,42);});
+  F(A,()=>{x.beginPath();x.moveTo(-2,29);x.lineTo(-7,25);x.lineTo(-7,33);x.closePath();x.moveTo(2,36);x.lineTo(7,32);x.lineTo(7,40);x.closePath();});
+  const k=()=>poly(4,-35,26,-6,4,22,-18,-6);
+  KF(k);F(A,k);
+  I(C,()=>clip(k,()=>{x.beginPath();x.moveTo(4,-35);x.lineTo(26,-6);x.lineTo(4,-6);x.closePath();x.moveTo(4,-6);x.lineTo(4,22);x.lineTo(-18,-6);x.closePath();x.fill();}));
+  S(B,1.4,()=>{x.beginPath();x.moveTo(4,-35);x.lineTo(4,22);x.moveTo(-18,-6);x.lineTo(26,-6);});
+  x.restore();
+},
+car:x=>{
+  const bd=()=>{x.beginPath();x.moveTo(-35,10);x.lineTo(-35,0);x.quadraticCurveTo(-34,-7,-24,-8);x.lineTo(-16,-8);x.lineTo(-8,-21);x.lineTo(14,-21);x.lineTo(22,-8);x.lineTo(30,-7);x.quadraticCurveTo(36,-5,36,4);x.lineTo(36,10);x.closePath();};
+  KF(bd);F(B,bd);D(A,bd,(p,q)=>pos((q-1)/9*1.2),2.4);
+  const wn=()=>{poly(-6,-18,2,-18,2,-9,-12,-9);x.fill();poly(5,-18,12.5,-18,18,-9,5,-9);x.fill();};K(wn);I(C,wn);
+  F(C,()=>rr(31,-3,5,4,1));
+  [-20,22].forEach(p=>{KF(()=>circ(p,11,10));F(B,()=>circ(p,11,8.4));F(A,()=>circ(p,11,8.4));KF(()=>circ(p,11,3.2));});
+},
+bus:x=>{
+  const bd=()=>rr(-36,-22,72,34,6);
+  KF(bd);F(C,bd);D(A,bd,(p,q)=>pos((q-2)/10*1.2),2.4);
+  I(B,()=>clip(bd,()=>x.fillRect(-36,1,72,5)));
+  K(()=>{for(let i=0;i<4;i++)x.fillRect(-30+i*13.5,-16,10.5,12);x.fillRect(26,-16,6,24);});
+  I(B,()=>{x.globalAlpha=.35;for(let i=0;i<4;i++)x.fillRect(-30+i*13.5,-16,10.5,5);});
+  [-21,21].forEach(p=>{KF(()=>circ(p,13,9.5));F(B,()=>circ(p,13,8));F(A,()=>circ(p,13,8));KF(()=>circ(p,13,3));});
+},
+bike:x=>{
+  [-19,19].forEach(p=>{S(B,3.4,()=>circ(p,11,12.5));S(B,1,()=>{x.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;x.moveTo(p,11);x.lineTo(p+Math.cos(a)*12,11+Math.sin(a)*12);}});});
+  S(B,3.2,()=>{x.beginPath();x.moveTo(-19,11);x.lineTo(-5,-8);x.lineTo(14,-8);x.lineTo(19,11);x.moveTo(-5,-8);x.lineTo(1,11);x.lineTo(-19,11);x.moveTo(1,11);x.lineTo(14,-8);});
+  S(B,3,()=>{x.beginPath();x.moveTo(-6,-15);x.lineTo(-5,-8);});
+  S(A,4.4,()=>{x.beginPath();x.moveTo(-11,-15);x.lineTo(-1,-15);});
+  S(B,3,()=>{x.beginPath();x.moveTo(14,-8);x.lineTo(12,-18);x.lineTo(20,-20);});
+  F(A,()=>circ(1,11,3.4));
+},
+truck:x=>{
+  const cg=()=>rr(-36,-24,46,34,3);
+  KF(cg);F(B,cg);D(A,cg,(p,q)=>pos((q)/12),2.4);
+  K(()=>{x.fillRect(-30,-18,34,2);x.fillRect(-30,-12,34,2);});
+  const cb=()=>{x.beginPath();x.moveTo(11,10);x.lineTo(11,-14);x.lineTo(26,-14);x.lineTo(36,-2);x.lineTo(36,10);x.closePath();};
+  KF(cb);F(A,cb);
+  const w=()=>{poly(14,-11,24.5,-11,31,-3,14,-3);x.fill();};K(w);I(C,w);
+  [-24,-6,24].forEach(p=>{KF(()=>circ(p,12,9));F(B,()=>circ(p,12,7.4));F(A,()=>circ(p,12,7.4));KF(()=>circ(p,12,2.6));});
+},
+tractor:x=>{
+  S(B,3,()=>{x.beginPath();x.moveTo(24,-8);x.lineTo(24,-22);});
+  const cab=()=>rr(-16,-30,22,24,2);K(()=>{cab();x.fill();});S(B,3,cab);F(B,()=>rr(-19,-34,28,5,1.5));
+  const hd=()=>rr(2,-11,32,15,3);KF(hd);F(B,hd);D(A,hd,(p,q)=>pos((q+2)/10),2.4);
+  KF(()=>circ(-13,10,17.5));F(B,()=>circ(-13,10,15.5));F(A,()=>circ(-13,10,15.5));
+  K(()=>{x.lineWidth=2;x.beginPath();for(let i=0;i<12;i++){const a=i*Math.PI/6;x.moveTo(-13+Math.cos(a)*11,10+Math.sin(a)*11);x.lineTo(-13+Math.cos(a)*15.5,10+Math.sin(a)*15.5);}x.stroke();});
+  F(C,()=>circ(-13,10,6));
+  KF(()=>circ(25,16,10));F(B,()=>circ(25,16,8.4));F(A,()=>circ(25,16,8.4));F(C,()=>circ(25,16,3.4));
+},
+icecream:x=>{
+  const cn=()=>poly(-14,-2,14,-2,0,37);
+  KF(cn);F(C,cn);D(A,cn,()=>.6,2.4);
+  K(()=>clip(cn,()=>{x.lineWidth=1.2;x.beginPath();for(let k=-40;k<40;k+=6){x.moveTo(k,-2);x.lineTo(k+40,38);x.moveTo(k,-2);x.lineTo(k-40,38);}x.stroke();}));
+  const s2=()=>circ(8,-15,11.5),s1=()=>circ(-6,-9,12.5);
+  KF(()=>circ(8,-15,13));F(C,s2);D(A,s2,(p,q)=>pos(Math.hypot(p-4,q+19)/11.5-.4)*1.2,2.4,[-4,-27,24,24]);
+  KF(()=>circ(-6,-9,14));F(A,s1);D(B,s1,(p,q)=>pos(Math.hypot(p+10,q+13)/12.5-.45)*1.3,2.4,[-19,-22,26,26]);
+  F(A,()=>{x.beginPath();x.ellipse(-12,4,3,5,0,0,7);});
+  S(B,1.4,()=>{x.beginPath();x.moveTo(11,-31);x.quadraticCurveTo(13,-36,17,-38);});
+  KF(()=>circ(11,-28,5));F(A,()=>circ(11,-28,4));
+},
+sunglasses:x=>{
+  S(B,3,()=>{x.beginPath();x.moveTo(-35,-9);x.lineTo(-30,-11);x.moveTo(35,-9);x.lineTo(30,-11);x.moveTo(-5,-5);x.quadraticCurveTo(0,-9,5,-5);});
+  [-17,17].forEach(p=>{const l=()=>rr(p-13,-13,26,21,8);KF(()=>rr(p-15,-15,30,25,10));F(C,l);I(A,()=>clip(l,()=>x.fillRect(p-13,-13,26,11)));D(A,l,(u,v)=>pos((v+2)/8),2.2,[p-13,-13,26,21]);S(B,2.4,l);K(()=>{x.lineWidth=2;x.beginPath();x.moveTo(p-7,-8);x.lineTo(p-2,-8);x.stroke();});});
+},
+swimring:x=>{
+  const r=()=>{x.beginPath();x.arc(0,0,31,0,7);x.arc(0,0,13,7,0,true);};
+  F(A,r);
+  K(()=>{for(let i=0;i<4;i++){const a=i*Math.PI/2+.3;x.beginPath();x.arc(0,0,31,a,a+.62);x.arc(0,0,13,a+.62,a,true);x.closePath();x.fill();}});
+  D(B,r,(p,q)=>pos(Math.hypot(p+8,q+8)/31-.45)*1.4);
+  I(C,()=>{for(let i=0;i<4;i++){const a=i*Math.PI/2+.3;x.beginPath();x.arc(0,0,31,a,a+.62);x.arc(0,0,13,a+.62,a,true);x.closePath();x.fill();}});
+  K(()=>{x.lineWidth=2.4;x.lineCap='round';x.beginPath();x.arc(0,0,23,3.6,4.4);x.stroke();});
+},
+beachball:x=>{
+  const b=()=>circ(0,2,31);
+  KF(b);
+  const seg=(a0)=>{x.moveTo(0,2);x.arc(0,2,33,a0,a0+Math.PI/3);x.closePath();};
+  I(A,()=>clip(b,()=>{x.beginPath();seg(-Math.PI/2);seg(Math.PI/2);x.fill();}));
+  I(C,()=>clip(b,()=>{x.beginPath();seg(-Math.PI/6);seg(Math.PI*7/6);x.fill();}));
+  I(B,()=>clip(b,()=>{x.beginPath();seg(Math.PI/6);seg(Math.PI*5/6);x.fill();}));
+  D(B,b,(p,q)=>pos(Math.hypot(p+9,q+7)/31-.45)*1.2);
+  S(B,1.6,b);KF(()=>circ(0,2,4));S(B,1.2,()=>circ(0,2,4));
+  KF(()=>ell(-12,-9,4,2.5,-.6));
+},
+mitten:x=>{
+  x.save();x.rotate(.15);
+  const th=()=>ell(-17,0,7,12,-.6);KF(()=>ell(-17,0,9,14,-.6));F(B,th);
+  const bd=()=>{x.beginPath();x.moveTo(-14,18);x.lineTo(-15,-14);x.quadraticCurveTo(-15,-34,1,-34);x.quadraticCurveTo(17,-34,17,-14);x.lineTo(15,18);x.closePath();};
+  KF(bd);F(B,bd);D(A,bd,(p,q)=>pos((p-3)/13*1.2),2.4);
+  K(()=>{x.lineWidth=2;x.lineJoin='round';x.beginPath();for(let i=0;i<=6;i++)x.lineTo(-15+i*5.3,i%2?-11:-6);x.stroke();x.beginPath();[[-6,-22],[6,-24],[0,4],[-8,8],[8,6]].forEach(([p,q])=>{x.moveTo(p+1.6,q);x.arc(p,q,1.6,0,7);});x.fill();});
+  const cf=()=>rr(-17,16,35,14,4);KF(cf);D(B,cf,()=>.5,2.4);S(B,2.2,cf);
+  S(B,1.3,()=>{x.beginPath();for(let p=-12;p<16;p+=5){x.moveTo(p,19);x.lineTo(p,27);}});
+  x.restore();
+},
+snowman:x=>{
+  const lo=()=>circ(0,18,17.5),hi=()=>circ(0,-9,12.5);
+  KF(()=>circ(0,18,20));KF(()=>circ(0,-9,15));
+  D(B,lo,(p,q)=>pos((p+q*.3-6)/14)*.9,2.4);D(B,hi,(p,q)=>pos((p+q*.3+2)/10)*.9,2.4);
+  S(B,2.2,lo);S(B,2.2,hi);
+  F(B,()=>{x.beginPath();x.moveTo(2,13);x.arc(0,13,2,0,7);x.moveTo(2,21);x.arc(0,21,2,0,7);});
+  F(B,()=>rr(-9,-36,18,14,1.5));F(B,()=>rr(-14,-24,28,4,1.5));F(A,()=>{x.beginPath();x.rect(-9,-27,18,3);});
+  const sc=()=>{rr(-13,0,26,6,3);};F(A,sc);F(A,()=>rr(4,1,6,14,2));F(C,()=>{x.beginPath();x.rect(-6,0,3,6);x.rect(2,0,3,6);});
+},
+beanie:x=>{
+  KF(()=>circ(0,-29,9));F(C,()=>circ(0,-29,7.5));D(B,()=>circ(0,-29,7.5),(p,q)=>pos(Math.hypot(p+2,q+31)/7.5-.3),2,[-8,-37,16,16]);
+  const d=()=>{x.beginPath();x.moveTo(-27,10);x.quadraticCurveTo(-27,-25,0,-25);x.quadraticCurveTo(27,-25,27,10);x.closePath();};
+  KF(d);F(B,d);D(A,d,(p,q)=>pos((p-4)/20*1.2),2.4);
+  K(()=>clip(d,()=>{x.fillRect(-30,-10,60,3.4);x.fillRect(-30,-3,60,3.4);}));
+  const c=()=>rr(-30,8,60,17,4);KF(c);F(B,c);F(B,c);
+  K(()=>{x.lineWidth=1.6;x.beginPath();for(let p=-25;p<28;p+=5){x.moveTo(p,11);x.lineTo(p,22);}x.stroke();});
+},
+snowflake:x=>{
+  const arms=()=>{x.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6,c=Math.cos(a),s=Math.sin(a);x.moveTo(0,0);x.lineTo(c*33,s*33);[14,23].forEach(r=>{const bx=c*r,by=s*r;[1,-1].forEach(d=>{const a2=a+d*.75;x.moveTo(bx,by);x.lineTo(bx+Math.cos(a2)*9,by+Math.sin(a2)*9);});});}};
+  S(B,5,arms);K(()=>{x.lineWidth=1.5;x.lineCap='round';arms();x.stroke();});
+  F(C,()=>circ(0,0,5));
+},
+skis:x=>{
+  [[-.35,0],[.35,1]].forEach(([r,i])=>{x.save();x.rotate(r);
+    const sk=()=>{x.beginPath();x.moveTo(-4.5,34);x.lineTo(-4.5,-26);x.quadraticCurveTo(-4.5,-37,4.5,-39);x.lineTo(4.5,34);x.closePath();};
+    KF(()=>rr(-7,-41,14,78,5));F(i?A:B,sk);K(()=>x.fillRect(-1,-24,2,54));F(A,()=>rr(-6,-2,12,8,1.5));
+    x.restore();});
+},
+coins:x=>{
+  for(let i=0;i<5;i++){const y=22-i*7,c=()=>ell(-9,y,17,6);KF(()=>ell(-9,y,19,8));F(C,c);D(A,c,(p,q)=>.25+pos(q-y)/6,2.2,[-27,y-7,36,14]);S(A,1,()=>ell(-9,y-1.4,12,3.2));}
+  const b=()=>circ(14,10,14.5);KF(()=>circ(14,10,16.5));F(C,b);D(A,b,(p,q)=>pos(Math.hypot(p-10,q-6)/14.5-.3)*1.3,2.4,[0,-5,30,30]);
+  S(A,1.6,()=>circ(14,10,10.5));F(A,()=>star(14,10,5.5,2.3));
+},
+gem:x=>{
+  const g=()=>poly(-29,-10,-16,-27,16,-27,29,-10,0,31);
+  KF(g);F(A,g);I(C,()=>clip(g,()=>{x.beginPath();x.moveTo(-8,-10);x.lineTo(0,-27);x.lineTo(8,-10);x.closePath();x.moveTo(-29,-10);x.lineTo(-8,-10);x.lineTo(0,31);x.closePath();x.fill();}));
+  D(B,g,(p,q)=>pos((p-2)/22*1.3));
+  K(()=>{x.lineWidth=1.6;x.lineJoin='round';x.beginPath();x.moveTo(-29,-10);x.lineTo(29,-10);x.moveTo(-16,-27);x.lineTo(-8,-10);x.lineTo(0,31);x.moveTo(16,-27);x.lineTo(8,-10);x.lineTo(0,31);x.moveTo(-8,-10);x.lineTo(0,-27);x.lineTo(8,-10);x.stroke();});
+},
+crown:x=>{
+  const c=()=>poly(-30,21,-32,-15,-16,-1,0,-23,16,-1,32,-15,30,21);
+  KF(c);F(C,c);D(A,c,(p,q)=>pos((q-2)/19*1.3));
+  K(()=>x.fillRect(-31,7,62,3));
+  F(A,()=>circ(0,15,4.2));F(B,()=>{x.beginPath();x.moveTo(-13,15);x.arc(-16,15,3,0,7);x.moveTo(19,15);x.arc(16,15,3,0,7);});
+  [[-32,-17],[0,-25],[32,-17]].forEach(([p,q])=>{KF(()=>circ(p,q,5));F(A,()=>circ(p,q,3.6));});
+},
+goblet:x=>{
+  const cp=()=>{x.beginPath();x.moveTo(-21,-28);x.lineTo(21,-28);x.quadraticCurveTo(21,4,3,9);x.lineTo(-3,9);x.quadraticCurveTo(-21,4,-21,-28);x.closePath();};
+  const st=()=>rr(-3.5,7,7,19,2),bs=()=>ell(0,28,15,5.5);
+  KF(()=>ell(0,28,17,7.5));KF(()=>rr(-5.5,5,11,23,3));KF(cp);
+  [cp,st,bs].forEach(f=>{F(C,f);D(A,f,(p,q)=>pos((p-2)/16*1.3),2.4);});
+  K(()=>x.fillRect(-21,-23,42,2.4));
+  F(A,()=>circ(0,-11,4.5));F(B,()=>{x.beginPath();x.moveTo(-9,-13);x.arc(-11.5,-13,2.5,0,7);x.moveTo(14,-13);x.arc(11.5,-13,2.5,0,7);});
+},
+necklace:x=>{
+  const pts=[];for(let i=0;i<=14;i++){const a=-.25+i/14*(Math.PI+.5);pts.push([Math.cos(a)*27,-10+Math.sin(a)*24]);}
+  pts.forEach(([p,q])=>{KF(()=>circ(p,q,5.6));F(C,()=>circ(p,q,4.4));D(A,()=>circ(p,q,4.4),(u,v)=>pos(Math.hypot(u-p+1.5,v-q+1.5)/4.4-.3)*1.3,1.8,[p-5,q-5,10,10]);});
+  const g=()=>poly(0,12,9,20,0,36,-9,20);KF(()=>poly(0,9,12,20,0,39,-12,20));F(A,g);D(B,g,(p,q)=>pos(p/8*1.2),2);
+  K(()=>{x.lineWidth=1.2;x.beginPath();x.moveTo(-9,20);x.lineTo(9,20);x.moveTo(0,12);x.lineTo(0,36);x.stroke();});
+},
+boot:x=>{
+  x.translate(-8,0);
+  const b=()=>{x.beginPath();x.moveTo(-16,-33);x.lineTo(8,-33);x.lineTo(8,3);x.lineTo(28,11);x.quadraticCurveTo(37,15,35,28);x.lineTo(-18,28);x.lineTo(-18,3);x.closePath();};
+  KF(b);D(B,b,(p,q)=>pos((q-8)/18*.9));S(B,2.4,b);
+  S(B,3.4,()=>{x.beginPath();x.moveTo(-18,28);x.lineTo(35,28);});
+  S(B,1.3,()=>{x.beginPath();for(let q=-24;q<2;q+=7){x.moveTo(-8,q);x.lineTo(4,q+5);x.moveTo(4,q);x.lineTo(-8,q+5);}x.moveTo(-16,-28);x.lineTo(8,-28);});
+  S(B,1.3,()=>{rr(15,14,9,7,1);x.moveTo(-10,12);x.lineTo(-4,18);x.lineTo(-8,22);});
+},
+fishbone:x=>{
+  x.save();x.rotate(-.35);
+  S(B,2.8,()=>{x.beginPath();x.moveTo(-27,0);x.lineTo(20,0);});
+  S(B,2,()=>{x.beginPath();for(let i=0;i<5;i++){const p=-17+i*8;x.moveTo(p,0);x.quadraticCurveTo(p+2,-8,p+6,-13);x.moveTo(p,0);x.quadraticCurveTo(p+2,8,p+6,13);}});
+  const hd=()=>poly(19,-12,37,0,19,12);KF(hd);D(B,hd,(p,q)=>.5,2.2,[19,-12,18,24]);S(B,2.4,hd);
+  const tl=()=>poly(-26,0,-37,-13,-37,13);KF(tl);S(B,2.4,tl);
+  x.restore();
+},
+can:x=>{
+  x.save();x.rotate(.2);
+  const bd=()=>{x.beginPath();x.moveTo(-16,-19);x.lineTo(16,-19);x.lineTo(16,26);x.ellipse(0,26,16,5,0,0,Math.PI);x.lineTo(-16,-19);x.closePath();};
+  KF(bd);D(B,bd,(p,q)=>pos((p-2)/14*1.1),2.4);S(B,2.4,bd);
+  S(B,1.3,()=>{x.beginPath();[-6,4,14].forEach(q=>{x.moveTo(-16,q);x.quadraticCurveTo(0,q+3.5,16,q);});x.moveTo(-6,-2);x.lineTo(-2,4);x.lineTo(-7,9);});
+  KF(()=>ell(0,-19,16,5));S(B,2.2,()=>ell(0,-19,16,5));
+  KF(()=>ell(9,-31,12,4.5,-.55));S(B,2.2,()=>ell(9,-31,12,4.5,-.55));
+  x.restore();
+},
+bottle:x=>{
+  x.save();x.rotate(-.5);
+  const b=()=>{x.beginPath();x.moveTo(-5,-34);x.lineTo(5,-34);x.lineTo(5,-20);x.quadraticCurveTo(14,-14,14,-4);x.lineTo(14,30);x.quadraticCurveTo(14,35,9,35);x.lineTo(-9,35);x.quadraticCurveTo(-14,35,-14,30);x.lineTo(-14,-4);x.quadraticCurveTo(-14,-14,-5,-20);x.closePath();};
+  KF(b);D(B,b,(p,q)=>pos((p-3)/11*1.1),2.4);S(B,2.4,b);
+  F(B,()=>rr(-5.5,-40,11,7,1.5));
+  S(B,1.4,()=>{rr(-10,2,20,15,1);x.moveTo(-6,7);x.lineTo(6,7);x.moveTo(-6,12);x.lineTo(3,12);});
+  KF(()=>rr(-10,-8,3,7,1.5));
+  x.restore();
+},
+bucket:x=>{
+  S(B,2.2,()=>{x.beginPath();x.moveTo(-25,-18);x.quadraticCurveTo(-24,-42,4,-40);});
+  const b=()=>{x.beginPath();x.moveTo(-27,-18);x.lineTo(27,-18);x.lineTo(20,32);x.lineTo(13,28);x.lineTo(7,33);x.lineTo(-20,32);x.closePath();};
+  KF(b);D(B,b,(p,q)=>pos((p-2)/20*1.1),2.4);S(B,2.4,b);
+  KF(()=>ell(0,-18,27,6));S(B,2.2,()=>ell(0,-18,27,6));
+  S(B,1.3,()=>{x.beginPath();x.moveTo(-25,-2);x.lineTo(25,-2);x.moveTo(-23,16);x.lineTo(22,16);x.moveTo(8,4);x.lineTo(13,9);x.lineTo(9,12);});
+  KF(()=>{x.beginPath();x.ellipse(-9,7,3.4,2.4,.3,0,7);x.moveTo(-1,24);x.ellipse(-3,24,2.2,1.6,0,0,7);});S(B,1.4,()=>{x.beginPath();x.ellipse(-9,7,3.4,2.4,.3,0,7);x.moveTo(-0.8,24);x.ellipse(-3,24,2.2,1.6,0,0,7);});
+},
+wtee:x=>{wash(teeP);S(B,1.4,()=>{x.beginPath();x.moveTo(-12,-30);x.quadraticCurveTo(0,-16,12,-30);x.moveTo(-31,-11);x.lineTo(-24,-8);x.moveTo(31,-11);x.lineTo(24,-8);x.moveTo(-22,26);x.lineTo(22,26);});},
+ctee:x=>{KF(teeP);F(A,teeP);I(C,()=>clip(teeP,()=>{for(let q=-22;q<34;q+=11)x.fillRect(-40,q,80,5);}));D(B,teeP,(p,q)=>pos((p-4)/26*1.2),2.4);K(()=>{x.lineWidth=2;x.beginPath();x.moveTo(-12,-30);x.quadraticCurveTo(0,-17,12,-30);x.stroke();});},
+wsock:x=>{x.save();x.rotate(-.2);wash(sockP);S(B,1.3,()=>{x.beginPath();x.moveTo(-11,-22);x.lineTo(11,-22);for(let p=-7;p<10;p+=4.5){x.moveTo(p,-33);x.lineTo(p,-24);}x.moveTo(16,23);x.quadraticCurveTo(21,29,27,30);});x.restore();},
+csock:x=>{x.save();x.rotate(-.2);KF(sockP);F(B,sockP);I(A,()=>clip(sockP,()=>{x.fillRect(-14,-36,28,12);x.fillRect(-14,-16,28,6);x.fillRect(-14,-4,28,6);}));const ht=()=>{x.beginPath();x.arc(29,30,12,0,7);x.moveTo(4,22);x.arc(-6,22,10,0,7);};K(()=>clip(sockP,()=>{ht();x.fill();}));I(C,()=>clip(sockP,()=>{ht();x.fill();}));D(A,sockP,(p,q)=>pos((p-2)/12*1.1),2.4);x.restore();},
+wshirt:x=>{wash(shirtP);K(()=>{poly(-10,-31,0,-19,-5,-14,-14,-26);x.fill();poly(10,-31,0,-19,5,-14,14,-26);x.fill();});S(B,1.8,()=>{poly(-10,-31,0,-19,-5,-14,-14,-26);poly(10,-31,0,-19,5,-14,14,-26);x.moveTo(0,-19);x.lineTo(0,33);});F(B,()=>{x.beginPath();[-8,3,14,25].forEach(q=>{x.moveTo(3.6,q);x.arc(2,q,1.6,0,7);});});},
+sweater:x=>{KF(sweatP);F(A,sweatP);I(B,()=>clip(sweatP,()=>{x.beginPath();x.moveTo(-40,-4);for(let p=-40;p<=40;p+=7)x.lineTo(p+3.5,p%14?-4:4);x.lineTo(40,10);x.lineTo(-40,10);x.closePath();x.fill();}));I(C,()=>clip(sweatP,()=>{x.fillRect(-40,14,80,4);x.fillRect(-40,-14,80,4);x.fillRect(-24,28,48,6);x.fillRect(-40,14,6,40);}));D(B,sweatP,(p,q)=>pos((p-6)/28)*1.1,2.4);K(()=>{x.lineWidth=2.4;x.beginPath();x.moveTo(-9,-30);x.quadraticCurveTo(0,-22,9,-30);x.stroke();});},
+briefs:x=>{wash(briefsP);S(B,1.4,()=>{x.beginPath();x.moveTo(-29,-12);x.lineTo(29,-12);x.moveTo(-26,-2);x.quadraticCurveTo(-12,2,-6,18);x.moveTo(26,-2);x.quadraticCurveTo(12,2,6,18);});},
+shorts:x=>{KF(shortsP);F(B,shortsP);D(A,shortsP,(p,q)=>pos((p+4)/26*1.2),2.4);F(C,()=>rr(-27,-30,54,9,2));I(A,()=>clip(shortsP,()=>{x.fillRect(-31,-21,5,52);x.fillRect(26,-21,5,52);}));S(A,1.8,()=>{x.beginPath();x.moveTo(-2,-21);x.quadraticCurveTo(-5,-11,-9,-8);x.moveTo(2,-21);x.quadraticCurveTo(5,-11,9,-8);});},
+towel:x=>{const t=()=>rr(-26,-32,52,60,3);wash(t);S(B,3,()=>{x.beginPath();x.moveTo(-26,10);x.lineTo(26,10);x.moveTo(-26,16);x.lineTo(26,16);});S(B,1.3,()=>{x.beginPath();for(let p=-23;p<26;p+=4){x.moveTo(p,28);x.lineTo(p,34);}});S(B,2.4,()=>{x.beginPath();x.moveTo(-34,-32);x.lineTo(34,-32);});},
+dress:x=>{KF(dressP);F(A,dressP);I(C,()=>clip(dressP,()=>{x.beginPath();let r=0;for(let q=-26;q<38;q+=9,r++)for(let p=-36+(r%2?4.5:0);p<38;p+=9){x.moveTo(p+2.6,q);x.arc(p,q,2.6,0,7);}x.fill();}));D(B,dressP,(p,q)=>pos((p-2)/24*1.2),2.4);F(B,()=>{x.beginPath();x.rect(-15,-12,30,4);});},
 bomb:x=>{
   S(A,3,()=>{x.beginPath();x.moveTo(12,-12);x.quadraticCurveTo(22,-22,18,-32);});
   x.save();x.translate(12,-14);x.rotate(.75);F(B,()=>rr(-6,-4,12,9,2));x.restore();
@@ -785,6 +1047,32 @@ const WALL={
     const sx=W*.15,sy=H*.11,r=Math.min(W*.13,60);
     I(A,()=>{clip(()=>circ(sx,sy,r),()=>dots(sx-r,sy-r,r*2,r*2,4.5,(p,q)=>2.1-Math.hypot(p-sx,q-sy)/r*1.2));
       x.lineWidth=3.5;x.lineCap='round';x.beginPath();for(let i=0;i<12;i++){const t=i/12*Math.PI*2;x.moveTo(sx+Math.cos(t)*r*1.22,sy+Math.sin(t)*r*1.22);x.lineTo(sx+Math.cos(t)*r*1.55,sy+Math.sin(t)*r*1.55);}x.stroke();});
+  },
+  transport:(x,fy)=>{
+    const cloud=(p,q,s)=>{x.moveTo(p+s,q);x.arc(p,q,s,0,7);x.moveTo(p+s*1.6+s*.8,q+s*.2);x.arc(p+s*1.6,q+s*.2,s*.8,0,7);x.moveTo(p-s*1.4+s*.7,q+s*.3);x.arc(p-s*1.4,q+s*.3,s*.7,0,7);x.rect(p-s*1.4,q+s*.3,s*3,s*.7);};
+    I(C,()=>{x.beginPath();[[.18,.12,22],[.78,.28,18],[.3,.5,14],[.86,.66,20],[.12,.8,16]].forEach(([a,b,s])=>{if(b*fy<fy-30)cloud(W*a,fy*b,s);});x.fill();});
+    I(B,()=>{x.lineWidth=2;x.setLineDash([7,9]);x.lineCap='round';x.beginPath();x.moveTo(-10,fy*.62);x.bezierCurveTo(W*.3,fy*.2,W*.6,fy*.75,W+10,fy*.3);x.stroke();x.setLineDash([]);});
+    I(A,()=>{for(let q=(W/2)%40-20;q<W;q+=40)x.fillRect(q,fy-14,20,5);});
+  },
+  seasons:(x,fy)=>{
+    I(C,()=>{for(let q=-fy;q<W/2;q+=28){x.beginPath();x.moveTo(q,fy);x.lineTo(q+fy,0);x.lineTo(q+fy+12,0);x.lineTo(q+12,fy);x.closePath();x.fill();}});
+    K(()=>x.fillRect(W/2,0,W/2,fy));
+    const sx=W*.2,sy=H*.12,r=Math.min(W*.14,62);
+    I(A,()=>clip(()=>circ(sx,sy,r),()=>dots(sx-r,sy-r,r*2,r*2,4.5,(p,q)=>2.1-Math.hypot(p-sx,q-sy)/r*1.4)));
+    I(B,()=>{x.beginPath();let s=7;for(let i=0;i<70;i++){s=(s*16807)%2147483647;const p=W/2+8+(s%1000)/1000*(W/2-16);s=(s*16807)%2147483647;const q=(s%1000)/1000*(fy-12)+6,rd=1.2+(s%3)*.8;x.moveTo(p+rd,q);x.arc(p,q,rd,0,7);}x.fill();});
+  },
+  laundry:(x,fy)=>{
+    I(B,()=>{x.lineWidth=1.6;x.beginPath();for(let i=0;i<14;i++){const p=W*((i*.37)%1),q=fy*(.1+((i*.53)%1)*.8),r=6+(i*7)%14;x.moveTo(p+r,q);x.arc(p,q,r,0,7);}x.stroke();});
+    const ly=fy*.22,sag=fy*.06;
+    I(B,()=>{x.lineWidth=2;x.beginPath();x.moveTo(0,ly);x.quadraticCurveTo(W/2,ly+sag*2,W,ly);x.stroke();});
+    const yAt=p=>{const t=p/W;return ly+sag*2*2*t*(1-t);};
+    I(C,()=>{[.14,.5,.84].forEach((t,i)=>{const p=W*t,q=yAt(p);x.fillRect(p-16,q,32,i===1?44:36);});});
+    I(A,()=>{[.14,.5,.84].forEach(t=>{const p=W*t,q=yAt(p);x.fillRect(p-12,q-6,4,12);x.fillRect(p+8,q-6,4,12);});});
+  },
+  pirates:(x,fy)=>{
+    I(C,()=>{x.beginPath();for(let b=fy*.2;b<fy-12;b+=62){const y=p=>b+Math.abs(Math.sin(p/W*Math.PI*3+b*.07))*-8;x.moveTo(0,y(0));for(let p=6;p<=W+6;p+=6)x.lineTo(p,y(p));for(let p=W+6;p>=0;p-=6)x.lineTo(p,y(p)+7);x.closePath();}x.fill();});
+    const ex=W*.8,ey=fy*.2;
+    I(A,()=>{x.lineWidth=3;x.lineCap='round';x.setLineDash([2,9]);x.beginPath();x.moveTo(W*.08,fy*.75);x.bezierCurveTo(W*.4,fy*.9,W*.3,fy*.25,ex-10,ey+8);x.stroke();x.setLineDash([]);x.lineWidth=5;x.beginPath();x.moveTo(ex-10,ey-10);x.lineTo(ex+10,ey+10);x.moveTo(ex+10,ey-10);x.lineTo(ex-10,ey+10);x.stroke();});
   }
 };
 function paint(){

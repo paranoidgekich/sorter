@@ -1,5 +1,5 @@
 /* offline cache: the page is fetched fresh when online, everything else comes from the cache */
-const V='sorter-v8';
+const V='sorter-v9';
 const CORE=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "sfx/bell.mp3", "sfx/boom.mp3", "sfx/clank.mp3", "sfx/click.mp3", "sfx/glass.mp3", "sfx/music.mp3", "sfx/over.mp3", "sfx/plank.mp3", "sfx/start.mp3", "sfx/thud0.mp3", "sfx/thud1.mp3", "sfx/wood0.mp3", "sfx/wood1.mp3", "sfx/wood2.mp3"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
